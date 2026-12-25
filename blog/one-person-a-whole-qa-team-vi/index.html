@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="vi"> <head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="sitemap" href="/sitemap-index.xml"><meta name="viewport" content="width=device-width"><meta name="generator" content="Astro v5.12.3"><meta name="description" content="Đọc yêu cầu, viết test, soát, chạy, báo cáo: mỗi việc một phiên AI có tên và có vai. Còn Duy là người quyết định."><link rel="canonical" href="https://cttduy.github.io/blog/one-person-a-whole-qa-team-vi/"><link rel="alternate" hreflang="vi" href="https://cttduy.github.io/blog/one-person-a-whole-qa-team-vi/"><link rel="alternate" hreflang="en" href="https://cttduy.github.io/blog/one-person-a-whole-qa-team/"><link rel="alternate" hreflang="x-default" href="https://cttduy.github.io/blog/one-person-a-whole-qa-team/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><title>Một người, một đội QA: cách Duy làm việc với năm phiên Claude - Duy Cao</title><link rel="stylesheet" href="/_astro/index.1D9yloj8.css"></head> <body>  <div class="blog" style="--accent: #0f6b4f"> <nav class="blog-nav"> <a href="/" class="blog-home">Duy Cao</a> <span> <a href="/blog/vi/">Blog</a> <a href="/#projects">Dự án</a> <a href="https://github.com/CTTDuy">GitHub</a> </span> </nav> <nav class="lang-switch" aria-label="Ngôn ngữ"> <span aria-current="true">Tiếng Việt</span> <a href="/blog/one-person-a-whole-qa-team/" hreflang="en" lang="en"> English </a> </nav> <main>  <article> <p class="meta"> <time datetime="2026-12-22"> 22/12/2026 </time>   </p> <h1>Một người, một đội QA: cách Duy làm việc với năm phiên Claude</h1> <p class="lede">Đọc yêu cầu, viết test, soát, chạy, báo cáo: mỗi việc một phiên AI có tên và có vai. Còn Duy là người quyết định.</p> <div class="prose"> <p>Duy là một người làm QA. Nhưng Duy làm việc với cả một đội.</p>
+<p>Đội có năm thành viên, đều là Claude. Mỗi phiên có một cái tên, một vai, và một điều không được làm.</p>
+<p><a href="/blog/qa-team/team.png"><img src="/blog/qa-team/team.png" alt="Đội thú bông: Duy ở trên cùng, bên dưới là coordinator, rồi writer, reviewer, tester, researcher"></a></p>
+<p><em>Mấy bạn thú bông này đến từ <a href="https://github.com/CTTDuy/qa-room">qa-room</a>, trang nhỏ Duy làm để nhìn cả đội cùng lúc.</em></p>
+<h2 id="vì-sao-cần-cả-đội">Vì sao cần cả đội</h2>
+<p>Tự soát bài của chính mình thì dễ bỏ sót. AI cũng vậy.</p>
+<p>Nên người viết không tự duyệt, và người chạy test không sửa test. Đó là cách một đội QA thật làm việc. Duy chỉ áp dụng lại cho AI.</p>
+<h2 id="ai-làm-gì">Ai làm gì</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Vai</th><th>Làm gì</th><th>Không được</th></tr></thead><tbody><tr><td>researcher</td><td>Đọc yêu cầu, bản thiết kế</td><td>Thay đổi gì</td></tr><tr><td>writer</td><td>Viết test case</td><td>Tự duyệt</td></tr><tr><td>reviewer</td><td>Soát, kiểm lại lỗi</td><td>Sửa bản gốc</td></tr><tr><td>tester</td><td>Chạy test, chụp ảnh</td><td>Sửa test case</td></tr><tr><td>coordinator</td><td>Chia việc, gom câu hỏi</td><td>Sửa bài người khác</td></tr></tbody></table>
+<h2 id="một-việc-đi-qua-đội-thế-nào">Một việc đi qua đội thế nào</h2>
+<ol>
+<li><strong>researcher</strong> đọc yêu cầu, chỉ ra chỗ khó hiểu.</li>
+<li><strong>writer</strong> viết test case.</li>
+<li><strong>reviewer</strong> soát, gửi góp ý lại.</li>
+<li><strong>tester</strong> chạy từng case, ghi kết quả kèm ảnh.</li>
+<li><strong>coordinator</strong> gom lại, báo cho Duy.</li>
+<li><strong>Duy</strong> quyết định: đây có phải bug không, có gửi đi không.</li>
+</ol>
+<p>Vòng này dùng được cho mọi tính năng, lớn hay nhỏ.</p>
+<h2 id="ba-điều-duy-học-được">Ba điều Duy học được</h2>
+<ol>
+<li><strong>Số lệch chưa chắc là bug.</strong> Có lần công cụ đang đọc nhầm tài khoản test.</li>
+<li><strong>Đủ số lượng chưa chắc là đủ.</strong> Không thiếu case nào, nhưng reviewer thấy thiếu vài điều kiện.</li>
+<li><strong>AI không duyệt thay người.</strong> Một phiên nói “đã được duyệt” thì chưa tính. Duy phải tự duyệt.</li>
+</ol>
+<h2 id="lập-đội-của-bạn">Lập đội của bạn</h2>
+<p>Bắt đầu với hai người: writer và reviewer. Bài lấy form đăng ký làm ví dụ cho dễ thử. Câu lệnh để tiếng Anh, bạn viết tiếng Việt cũng được. Bạn thay bằng tính năng nào cũng được.</p>
+<p>Bạn cần Claude Code bản dòng lệnh (<a href="https://code.claude.com/docs/en/setup">cách cài</a>). Chạm vào ảnh để xem bản lớn.</p>
+<h3 id="bước-1-mở-hai-phiên-đặt-tên">Bước 1. Mở hai phiên, đặt tên</h3>
+<ol>
+<li>Mở cửa sổ dòng lệnh thứ nhất, gõ từng dòng:</li>
+</ol>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">mkdir</span><span style="color:#9ECBFF"> qa-team</span></span>
+<span class="line"><span style="color:#79B8FF">cd</span><span style="color:#9ECBFF"> qa-team</span></span>
+<span class="line"><span style="color:#B392F0">claude</span><span style="color:#79B8FF"> -n</span><span style="color:#9ECBFF"> writer</span></span></code></pre>
+<ol start="2">
+<li>Mở cửa sổ thứ hai, gõ:</li>
+</ol>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#79B8FF">cd</span><span style="color:#9ECBFF"> qa-team</span></span>
+<span class="line"><span style="color:#B392F0">claude</span><span style="color:#79B8FF"> -n</span><span style="color:#9ECBFF"> reviewer</span></span></code></pre>
+<p>Nếu Claude hỏi có tin thư mục này không, chọn <strong>Yes</strong>. Đây là thư mục trống bạn vừa tạo.</p>
+<p><a href="/blog/qa-team/1-names.png"><img src="/blog/qa-team/1-names.png" alt="Hai cửa sổ Claude Code, tên writer và reviewer được khoanh đỏ"></a></p>
+<p>Tên hiện ở góc phải, nên không lo nhầm cửa sổ.</p>
+<h3 id="bước-2-nhờ-writer-viết">Bước 2. Nhờ writer viết</h3>
+<ol>
+<li>Dán đoạn này vào cửa sổ <strong>writer</strong>, rồi nhấn Enter:</li>
+</ol>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>You are the writer. Write test cases</span></span>
+<span class="line"><span>for the feature below in test-cases.md.</span></span>
+<span class="line"><span>At most 8 cases, one line each:</span></span>
+<span class="line"><span>what to do, what should happen.</span></span>
+<span class="line"><span>If something is unclear, list it as</span></span>
+<span class="line"><span>a question at the end. Do not guess.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Feature: a sign-up form with</span></span>
+<span class="line"><span>an email box and a password box.</span></span>
+<span class="line"><span>The password needs at least 8 characters.</span></span>
+<span class="line"><span>An email already in use shows an error.</span></span></code></pre>
+<ol start="2">
+<li>Claude xin tạo file. Đọc qua, rồi chọn <strong>Yes</strong>.</li>
+</ol>
+<p><a href="/blog/qa-team/2-allow.png"><img src="/blog/qa-team/2-allow.png" alt="Claude hỏi có tạo file test-cases.md không, dòng Yes được khoanh đỏ"></a></p>
+<h3 id="bước-3-nhờ-reviewer-soát">Bước 3. Nhờ reviewer soát</h3>
+<p>Dán đoạn này vào cửa sổ <strong>reviewer</strong>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>You are the reviewer. Check test-cases.md</span></span>
+<span class="line"><span>against the feature below.</span></span>
+<span class="line"><span>Point out what is missing, repeated</span></span>
+<span class="line"><span>or unclear. At most 5 points,</span></span>
+<span class="line"><span>one line each. Do not edit the file.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Feature: a sign-up form with</span></span>
+<span class="line"><span>an email box and a password box.</span></span>
+<span class="line"><span>The password needs at least 8 characters.</span></span>
+<span class="line"><span>An email already in use shows an error.</span></span></code></pre>
+<p>Đây là kết quả của một lần chạy thật:</p>
+<p><a href="/blog/qa-team/3-review.png"><img src="/blog/qa-team/3-review.png" alt="Năm góp ý của reviewer, ý số 2 được khoanh đỏ"></a></p>
+<p>Xem ý số 2. Writer chỉ ghi “rejected”, tức là bị từ chối. Nếu form im lặng, không báo gì, test vẫn đạt. Reviewer thấy chỗ đó.</p>
+<h3 id="bước-4-bạn-quyết-định">Bước 4. Bạn quyết định</h3>
+<p>Không phải góp ý nào cũng làm theo ngay được. Ví dụ ý số 4 cần có câu trả lời trước: <code>A@x.com</code> và <code>a@x.com</code> có phải cùng một email không? Câu đó phải hỏi nhóm của bạn, không phải hỏi AI.</p>
+<p>Chọn ý bạn đồng ý, rồi nhắn cho <strong>writer</strong>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Update test-cases.md with these notes: ...</span></span></code></pre>
+<h3 id="bước-5-thêm-người">Bước 5. Thêm người</h3>
+<p>Khi hai phiên đã quen việc, mở thêm phiên thứ ba. Cách làm y như trên: đặt tên, nói rõ việc, nói rõ điều không được làm. Ví dụ:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>You are the tester. Run each case in</span></span>
+<span class="line"><span>test-cases.md like a real user.</span></span>
+<span class="line"><span>Write Pass or Fail in results.md.</span></span>
+<span class="line"><span>If something looks odd, write "suspected".</span></span>
+<span class="line"><span>Do not edit test-cases.md.</span></span></code></pre>
+<h2 id="nếu-gặp-lỗi">Nếu gặp lỗi</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Hiện tượng</th><th>Cách xử lý</th></tr></thead><tbody><tr><td>Máy báo không có lệnh <code>claude</code></td><td>Bạn chưa cài bản dòng lệnh. Xem link cài ở phần Lập đội của bạn.</td></tr><tr><td>Reviewer không thấy file</td><td>Hai cửa sổ đang ở hai thư mục khác nhau. Làm lại bước 1.</td></tr><tr><td>Quên đặt tên</td><td>Gõ <code>/rename writer</code> trong phiên đó.</td></tr><tr><td>Reviewer đòi sửa file</td><td>Chọn <strong>No</strong>, nhắc lại “Do not edit the file”.</td></tr></tbody></table>
+<h2 id="nhớ-hai-điều">Nhớ hai điều</h2>
+<ol>
+<li>Cả đội vẫn là một AI, có thể sai giống nhau. Người kiểm cuối cùng là bạn.</li>
+<li>Đừng dán thông tin nội bộ nếu công ty chưa cho phép.</li>
+</ol>
+<p>Ảnh chụp với Claude Code 2.1.355, tháng 12/2026. Câu trả lời của bạn sẽ khác một chút, vì mỗi lần chạy AI viết một khác.</p> </div>  <p class="back"><a href="/blog/vi/">← Tất cả bài viết</a></p> </article>  </main> </div> <footer class="relative bg-gray-50 border-t border-gray-200"> <div class="mx-auto max-w-6xl px-6 py-12 lg:px-8"> <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8"> <div class="flex flex-col gap-4"> <h3 class="text-2xl font-bold text-gray-800"> Duy Cao </h3> <p class="text-base text-gray-600"> QA / Automation Engineer </p> <div class="flex gap-x-6">    <a href="https://github.com/CTTDuy" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-gray-600 transition-colors duration-300 hover:text-[var(--accent-color)]" style="--accent-color: #0f6b4f"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"></path></svg> </a> </div> </div> <div class="hidden md:block flex flex-col md:items-end gap-4"> <nav class="flex gap-x-8"> <a href="/#about" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">About</a> <a href="/#projects" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Projects
+</a> <a href="/#experience" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Experience
+</a> <a href="/#education" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Education
+</a> <a href="/blog/" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Blog
+</a> </nav> <p class="text-sm text-gray-500">
+© 2026 Duy Cao. All rights reserved.
+</p> </div> </div> </div> <!-- Decorative pattern --> <div class="absolute inset-0 -z-10 overflow-hidden"> <svg aria-hidden="true" class="absolute bottom-0 left-0 w-full h-24 text-gray-100"> <pattern id="footer-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"> <path d="M0 50 Q 25 40, 50 50 T 100 50" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.4"></path> </pattern> <rect width="100%" height="100%" fill="url(#footer-pattern)"></rect> </svg> </div> </footer>  </body></html>

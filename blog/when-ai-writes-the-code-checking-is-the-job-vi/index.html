@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="vi"> <head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="sitemap" href="/sitemap-index.xml"><meta name="viewport" content="width=device-width"><meta name="generator" content="Astro v5.12.3"><meta name="description" content="AI làm cho việc xây dựng nhanh hơn. Nó không làm cho việc kiểm tra nhanh hơn. Điều đó có nghĩa gì với người làm test, kèm số liệu từ năm báo cáo công khai."><link rel="canonical" href="https://cttduy.github.io/blog/when-ai-writes-the-code-checking-is-the-job-vi/"><link rel="alternate" hreflang="vi" href="https://cttduy.github.io/blog/when-ai-writes-the-code-checking-is-the-job-vi/"><link rel="alternate" hreflang="en" href="https://cttduy.github.io/blog/when-ai-writes-the-code-checking-is-the-job/"><link rel="alternate" hreflang="x-default" href="https://cttduy.github.io/blog/when-ai-writes-the-code-checking-is-the-job/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><title>Khi AI viết code, việc của mình là kiểm tra - Duy Cao</title><link rel="stylesheet" href="/_astro/index.1D9yloj8.css"></head> <body>  <div class="blog" style="--accent: #0f6b4f"> <nav class="blog-nav"> <a href="/" class="blog-home">Duy Cao</a> <span> <a href="/blog/vi/">Blog</a> <a href="/#projects">Dự án</a> <a href="https://github.com/CTTDuy">GitHub</a> </span> </nav> <nav class="lang-switch" aria-label="Ngôn ngữ"> <span aria-current="true">Tiếng Việt</span> <a href="/blog/when-ai-writes-the-code-checking-is-the-job/" hreflang="en" lang="en"> English </a> </nav> <main>  <article> <p class="meta"> <time datetime="2026-12-21"> 21/12/2026 </time>   </p> <h1>Khi AI viết code, việc của mình là kiểm tra</h1> <p class="lede">AI làm cho việc xây dựng nhanh hơn. Nó không làm cho việc kiểm tra nhanh hơn. Điều đó có nghĩa gì với người làm test, kèm số liệu từ năm báo cáo công khai.</p> <div class="prose"> <p>Giờ AI có thể dựng một trang web, một đoạn script hay cả một bộ test trong vài phút.</p>
+<p>Nó không nói được cho mình biết kết quả có đúng hay không. Phần đó vẫn chậm, và giờ nó chiếm phần lớn công việc của mình.</p>
+<p>Mình là kỹ sư QA nên dĩ nhiên mình sẽ nói vậy. Vì thế mình đưa số liệu trước, rồi mới tới ví dụ của mình.</p>
+<h2 id="các-báo-cáo-nói-gì">Các báo cáo nói gì</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Phát hiện</th><th>Nguồn</th></tr></thead><tbody><tr><td>Năm 2024, hơn một phần tư code mới ở Google do AI viết. Năm 2026, CEO nói con số là 75%.</td><td><a href="https://blog.google/inside-google/message-ceo/alphabet-earnings-q3-2024/">Google</a>, <a href="https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated">Semafor</a></td></tr><tr><td>84% lập trình viên đang dùng hoặc định dùng công cụ AI. Chỉ 33% tin kết quả. 46% không tin.</td><td><a href="https://survey.stackoverflow.co/2025/ai">Stack Overflow 2025</a></td></tr><tr><td>Nhóm dùng AI phát hành được nhiều hơn. Bản phát hành của họ cũng kém ổn định hơn.</td><td><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">DORA 2025</a></td></tr><tr><td>Trong một đợt thử hơn 100 mô hình, khoảng 45% code do AI viết có lỗ hổng bảo mật. Một năm sau: 44%.</td><td><a href="https://www.helpnetsecurity.com/2025/08/07/create-ai-code-security-risks/">Veracode 2025</a>, <a href="https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk">2026</a></td></tr><tr><td>Trong một nghiên cứu nhỏ, lập trình viên có AI làm chậm hơn 19%. Họ lại tin là mình nhanh hơn 20%.</td><td><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR 2025</a></td></tr></tbody></table>
+<p>Ghi chú về dòng cuối: nghiên cứu đó chỉ có 16 lập trình viên, và chính tác giả dặn đừng suy rộng. Mình đưa vào vì khoảng cách giữa điều người ta cảm thấy và điều đo được.</p>
+<p>Nói gọn: code nhiều hơn, tới nhanh hơn, và chính người dùng nó cũng chưa tin hẳn.</p>
+<p>Lời than phổ biến nhất trong khảo sát của Stack Overflow nói đúng nhất chuyện này. 66% lập trình viên bực vì câu trả lời của AI “gần đúng, nhưng chưa đúng”.</p>
+<h2 id="ba-lần-mình-dính-gần-đúng">Ba lần mình dính “gần đúng”</h2>
+<p>Cả ba đều từ mấy dự án nhỏ của riêng mình.</p>
+<p><strong>1. Build thành công. Trang web thì chưa xong.</strong>
+Mình chuyển một trang web sang địa chỉ mới. Build xanh ngay lần đầu. Nhưng build xanh không cho mình biết địa chỉ cũ còn dùng được không, hay trang có vừa màn hình điện thoại không. Mình phải mở trang thật ra mà xem.</p>
+<p><strong>2. Ảnh đúng kích thước. Vẫn hỏng.</strong>
+Mình làm một ảnh bìa cho một trang cá nhân. File trông ổn. Tải lên xong, nền tảng cắt mất hai bên, và tiêu đề mất chữ cái đầu. Mình đã kiểm tra file. Lẽ ra phải kiểm tra trang.</p>
+<p><strong>3. Bài test bấm nhầm chỗ.</strong>
+Bài test của mình chọn mục đầu tiên trong một danh sách thả xuống. Lúc danh sách còn đang tải, mục đầu tiên là dòng chữ “Searching…”. Bài test bấm vào đó rồi đi tiếp. Không có lỗi nào. Chỉ là form không bao giờ được lưu.</p>
+<p>Không cái nào trông giống bị hỏng. Vấn đề nằm ở đó.</p>
+<h2 id="giờ-mình-làm-gì">Giờ mình làm gì</h2>
+<ol>
+<li><strong>Nói rõ “đúng” nghĩa là gì trước khi nhờ bất cứ việc gì.</strong> Nếu mình không nói được sẽ kiểm tra bằng cách nào, thì mình chưa sẵn sàng để nhờ.</li>
+<li><strong>Kiểm tra thứ thật.</strong> Không phải file. Không phải log build. Không phải bản tóm tắt của AI. Mà là trang đang chạy, ở đúng bề ngang điện thoại.</li>
+<li><strong>Đọc bài test trước khi tin nó.</strong> Bảo AI làm cho test qua thì nó sẽ làm cho test qua. Có lúc nó sửa lỗi. Có lúc nó làm yếu bài test đi.</li>
+<li><strong>Biến mỗi lỗi thành một bước kiểm tra.</strong> Nếu mình phát hiện ra thứ gì bằng mắt, mình thêm một bước để không bao giờ phải phát hiện bằng mắt lần nữa. Dân test gọi đó là “shift left”.</li>
+</ol>
+<p>Hầu như không có việc nào trong số này là viết code. Đó vẫn là việc cũ của người làm test: nghĩ xem cái gì có thể hỏng, rồi đi xem.</p>
+<h2 id="một-lời-cảnh-báo">Một lời cảnh báo</h2>
+<p>Nếu cùng một AI viết cả tính năng lẫn bài test, cả hai có thể sai theo cùng một kiểu. Và test vẫn qua.</p>
+<p>Vì vậy việc kiểm tra phải đến từ bên ngoài: một con người, một công cụ khác, dữ liệu thật, hoặc môi trường thật.</p>
+<h2 id="với-người-làm-test">Với người làm test</h2>
+<p>Mình không nghĩ AI lấy mất việc của chúng ta. Mình nghĩ nó đặt việc của chúng ta vào chính giữa.</p>
+<p>Khi xây một thứ chỉ mất một buổi chiều, phần chậm không còn là “có làm được không?”. Nó là “làm sao biết nó chạy đúng?”.</p>
+<p>Đó vốn luôn là câu hỏi của chúng ta.</p> </div>  <p class="back"><a href="/blog/vi/">← Tất cả bài viết</a></p> </article>  </main> </div> <footer class="relative bg-gray-50 border-t border-gray-200"> <div class="mx-auto max-w-6xl px-6 py-12 lg:px-8"> <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8"> <div class="flex flex-col gap-4"> <h3 class="text-2xl font-bold text-gray-800"> Duy Cao </h3> <p class="text-base text-gray-600"> QA / Automation Engineer </p> <div class="flex gap-x-6">    <a href="https://github.com/CTTDuy" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-gray-600 transition-colors duration-300 hover:text-[var(--accent-color)]" style="--accent-color: #0f6b4f"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"></path></svg> </a> </div> </div> <div class="hidden md:block flex flex-col md:items-end gap-4"> <nav class="flex gap-x-8"> <a href="/#about" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">About</a> <a href="/#projects" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Projects
+</a> <a href="/#experience" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Experience
+</a> <a href="/#education" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Education
+</a> <a href="/blog/" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Blog
+</a> </nav> <p class="text-sm text-gray-500">
+© 2026 Duy Cao. All rights reserved.
+</p> </div> </div> </div> <!-- Decorative pattern --> <div class="absolute inset-0 -z-10 overflow-hidden"> <svg aria-hidden="true" class="absolute bottom-0 left-0 w-full h-24 text-gray-100"> <pattern id="footer-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"> <path d="M0 50 Q 25 40, 50 50 T 100 50" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.4"></path> </pattern> <rect width="100%" height="100%" fill="url(#footer-pattern)"></rect> </svg> </div> </footer>  </body></html>

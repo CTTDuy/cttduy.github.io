@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="sitemap" href="/sitemap-index.xml"><meta name="viewport" content="width=device-width"><meta name="generator" content="Astro v5.12.3"><meta name="description" content="AI made building fast. It did not make checking fast. What that means for testers, with numbers from five public reports."><link rel="canonical" href="https://cttduy.github.io/blog/when-ai-writes-the-code-checking-is-the-job/"><link rel="alternate" hreflang="en" href="https://cttduy.github.io/blog/when-ai-writes-the-code-checking-is-the-job/"><link rel="alternate" hreflang="vi" href="https://cttduy.github.io/blog/when-ai-writes-the-code-checking-is-the-job-vi/"><link rel="alternate" hreflang="x-default" href="https://cttduy.github.io/blog/when-ai-writes-the-code-checking-is-the-job/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><title>When AI writes the code, checking is the job - Duy Cao</title><link rel="stylesheet" href="/_astro/index.1D9yloj8.css"></head> <body>  <div class="blog" style="--accent: #0f6b4f"> <nav class="blog-nav"> <a href="/" class="blog-home">Duy Cao</a> <span> <a href="/blog/">Blog</a> <a href="/#projects">Projects</a> <a href="https://github.com/CTTDuy">GitHub</a> </span> </nav> <nav class="lang-switch" aria-label="Language"> <span aria-current="true">English</span> <a href="/blog/when-ai-writes-the-code-checking-is-the-job-vi/" hreflang="vi" lang="vi"> Tiếng Việt </a> </nav> <main>  <article> <p class="meta"> <time datetime="2026-12-21"> 21 Dec 2026 </time>   </p> <h1>When AI writes the code, checking is the job</h1> <p class="lede">AI made building fast. It did not make checking fast. What that means for testers, with numbers from five public reports.</p> <div class="prose"> <p>AI can now build a page, a script or a test suite in a few minutes.</p>
+<p>It cannot tell me if the result is right. That part is still slow, and it is now most of my work.</p>
+<p>I am a QA engineer, so of course I would say that. Here are the numbers first, then my own examples.</p>
+<h2 id="what-the-reports-say">What the reports say</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Finding</th><th>Source</th></tr></thead><tbody><tr><td>In 2024, more than a quarter of new code at Google was written by AI. In 2026, the CEO said 75%.</td><td><a href="https://blog.google/inside-google/message-ceo/alphabet-earnings-q3-2024/">Google</a>, <a href="https://www.semafor.com/article/04/24/2026/google-ceo-says-75-of-companys-new-code-is-ai-generated">Semafor</a></td></tr><tr><td>84% of developers use AI tools or plan to. Only 33% trust the results. 46% do not.</td><td><a href="https://survey.stackoverflow.co/2025/ai">Stack Overflow 2025</a></td></tr><tr><td>Teams that use AI ship more. Their releases are also less stable.</td><td><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">DORA 2025</a></td></tr><tr><td>About 45% of AI-written code in a test of 100+ models had a security hole. One year later: 44%.</td><td><a href="https://www.helpnetsecurity.com/2025/08/07/create-ai-code-security-risks/">Veracode 2025</a>, <a href="https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk">2026</a></td></tr><tr><td>In one small study, developers with AI were 19% slower. They believed they were 20% faster.</td><td><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR 2025</a></td></tr></tbody></table>
+<p>A note on the last row: the study had only 16 developers, and its authors say not to generalise from it. I include it because of the gap between what people felt and what was measured.</p>
+<p>The short version: there is more code, it arrives faster, and the people who use it do not fully trust it.</p>
+<p>The biggest complaint in the Stack Overflow survey says it best. 66% of developers are frustrated by AI answers that are “almost right, but not quite”.</p>
+<h2 id="three-times-almost-right-got-me">Three times “almost right” got me</h2>
+<p>All three are from my own small projects.</p>
+<p><strong>1. The build passed. The site was not done.</strong>
+I moved a website to a new address. The build was green on the first try. But a green build does not tell me if the old address still works, or if the page fits on a phone. I had to open the real site and look.</p>
+<p><strong>2. The image was the right size. It still broke.</strong>
+I made a header image for a profile page. The file looked fine. After upload, the platform cut off both sides, and the title lost its first letter. I had checked the file. I should have checked the page.</p>
+<p><strong>3. The test clicked the wrong thing.</strong>
+My test picked the first item in a dropdown. While the list was loading, the first item was the text “Searching…”. The test clicked it and moved on. No error. The form just never saved.</p>
+<p>Nothing here looked broken. That is the problem.</p>
+<h2 id="what-i-do-now">What I do now</h2>
+<ol>
+<li><strong>Say what “right” means before I ask for anything.</strong> If I cannot say how I will check it, I am not ready to ask.</li>
+<li><strong>Check the real thing.</strong> Not the file. Not the build log. Not the AI’s summary. The live page, on a real phone width.</li>
+<li><strong>Read the tests before I trust them.</strong> Tell an AI to make the tests pass and it will. Sometimes it fixes the bug. Sometimes it weakens the test.</li>
+<li><strong>Turn every mistake into a check.</strong> If I caught something by eye, I add a step so I never have to catch it by eye again. Testers call this “shift left”.</li>
+</ol>
+<p>Almost none of this is writing code. It is the old tester’s job: think about what can go wrong, and go look.</p>
+<h2 id="one-warning">One warning</h2>
+<p>If the same AI writes the feature and the tests, both can be wrong in the same way. The tests will pass anyway.</p>
+<p>So the check must come from outside: a person, another tool, real data, or the real environment.</p>
+<h2 id="for-testers">For testers</h2>
+<p>I do not think AI takes our work away. I think it puts our work in the middle.</p>
+<p>When building takes an afternoon, the slow part is no longer “can we build it?”. It is “how do we know it works?”.</p>
+<p>That has always been our question.</p> </div>  <p class="back"><a href="/blog/">← All posts</a></p> </article>  </main> </div> <footer class="relative bg-gray-50 border-t border-gray-200"> <div class="mx-auto max-w-6xl px-6 py-12 lg:px-8"> <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8"> <div class="flex flex-col gap-4"> <h3 class="text-2xl font-bold text-gray-800"> Duy Cao </h3> <p class="text-base text-gray-600"> QA / Automation Engineer </p> <div class="flex gap-x-6">    <a href="https://github.com/CTTDuy" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-gray-600 transition-colors duration-300 hover:text-[var(--accent-color)]" style="--accent-color: #0f6b4f"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"></path></svg> </a> </div> </div> <div class="hidden md:block flex flex-col md:items-end gap-4"> <nav class="flex gap-x-8"> <a href="/#about" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">About</a> <a href="/#projects" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Projects
+</a> <a href="/#experience" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Experience
+</a> <a href="/#education" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Education
+</a> <a href="/blog/" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Blog
+</a> </nav> <p class="text-sm text-gray-500">
+© 2026 Duy Cao. All rights reserved.
+</p> </div> </div> </div> <!-- Decorative pattern --> <div class="absolute inset-0 -z-10 overflow-hidden"> <svg aria-hidden="true" class="absolute bottom-0 left-0 w-full h-24 text-gray-100"> <pattern id="footer-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"> <path d="M0 50 Q 25 40, 50 50 T 100 50" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.4"></path> </pattern> <rect width="100%" height="100%" fill="url(#footer-pattern)"></rect> </svg> </div> </footer>  </body></html>

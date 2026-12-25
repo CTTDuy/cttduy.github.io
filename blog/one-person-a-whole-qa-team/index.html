@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="sitemap" href="/sitemap-index.xml"><meta name="viewport" content="width=device-width"><meta name="generator" content="Astro v5.12.3"><meta name="description" content="Reading requirements, writing tests, reviewing, running, reporting: each job has its own AI session with a name and a role. Duy makes the decisions."><link rel="canonical" href="https://cttduy.github.io/blog/one-person-a-whole-qa-team/"><link rel="alternate" hreflang="en" href="https://cttduy.github.io/blog/one-person-a-whole-qa-team/"><link rel="alternate" hreflang="vi" href="https://cttduy.github.io/blog/one-person-a-whole-qa-team-vi/"><link rel="alternate" hreflang="x-default" href="https://cttduy.github.io/blog/one-person-a-whole-qa-team/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><title>One person, a whole QA team: how Duy works with five Claude sessions - Duy Cao</title><link rel="stylesheet" href="/_astro/index.1D9yloj8.css"></head> <body>  <div class="blog" style="--accent: #0f6b4f"> <nav class="blog-nav"> <a href="/" class="blog-home">Duy Cao</a> <span> <a href="/blog/">Blog</a> <a href="/#projects">Projects</a> <a href="https://github.com/CTTDuy">GitHub</a> </span> </nav> <nav class="lang-switch" aria-label="Language"> <span aria-current="true">English</span> <a href="/blog/one-person-a-whole-qa-team-vi/" hreflang="vi" lang="vi"> Tiếng Việt </a> </nav> <main>  <article> <p class="meta"> <time datetime="2026-12-22"> 22 Dec 2026 </time>   </p> <h1>One person, a whole QA team: how Duy works with five Claude sessions</h1> <p class="lede">Reading requirements, writing tests, reviewing, running, reporting: each job has its own AI session with a name and a role. Duy makes the decisions.</p> <div class="prose"> <p>Duy is one QA engineer. But Duy works with a whole team.</p>
+<p>The team has five members, and all of them are Claude. Each session has a name, a role, and one thing it must not do.</p>
+<p><a href="/blog/qa-team/team.png"><img src="/blog/qa-team/team.png" alt="The plush team: Duy at the top, and below, the coordinator, then writer, reviewer, tester and researcher"></a></p>
+<p><em>The plush characters come from <a href="https://github.com/CTTDuy/qa-room">qa-room</a>, a small page Duy made to see the whole team at once.</em></p>
+<h2 id="why-a-whole-team">Why a whole team</h2>
+<p>It is easy to miss mistakes in your own work. AI is no different.</p>
+<p>So the writer does not approve its own work, and the tester does not edit the tests. That is how a real QA team works. Duy just does the same with AI.</p>
+<h2 id="who-does-what">Who does what</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Role</th><th>Does</th><th>Must not</th></tr></thead><tbody><tr><td>researcher</td><td>Reads requirements and designs</td><td>Change anything</td></tr><tr><td>writer</td><td>Writes test cases</td><td>Approve its own work</td></tr><tr><td>reviewer</td><td>Checks work, retests bugs</td><td>Edit the original</td></tr><tr><td>tester</td><td>Runs tests, takes screenshots</td><td>Edit test cases</td></tr><tr><td>coordinator</td><td>Hands out work, collects questions</td><td>Edit others’ work</td></tr></tbody></table>
+<h2 id="how-work-moves-through-the-team">How work moves through the team</h2>
+<ol>
+<li>The <strong>researcher</strong> reads the requirements and points out what is confusing.</li>
+<li>The <strong>writer</strong> writes the test cases.</li>
+<li>The <strong>reviewer</strong> checks them and sends notes back.</li>
+<li>The <strong>tester</strong> runs each case and records the result with a screenshot.</li>
+<li>The <strong>coordinator</strong> collects everything and reports to Duy.</li>
+<li><strong>Duy</strong> decides: is this a bug, and does it go out?</li>
+</ol>
+<p>The loop works for any feature, big or small.</p>
+<h2 id="three-things-duy-learned">Three things Duy learned</h2>
+<ol>
+<li><strong>A wrong number is not always a bug.</strong> Once, the tool was reading the wrong test account.</li>
+<li><strong>The right count is not always complete.</strong> No test case was missing, but the reviewer found missing conditions.</li>
+<li><strong>AI cannot approve for a person.</strong> If one session says “it was approved”, that does not count. Duy has to approve it in person.</li>
+</ol>
+<h2 id="build-your-own-team">Build your own team</h2>
+<p>Start with two: a writer and a reviewer. This guide uses a sign-up form as the example because it is easy to try. Use any feature you like.</p>
+<p>You need Claude Code for the terminal (<a href="https://code.claude.com/docs/en/setup">how to install</a>). Tap a picture to see it full size.</p>
+<h3 id="step-1-open-two-sessions-and-name-them">Step 1. Open two sessions and name them</h3>
+<ol>
+<li>Open a terminal window and type these lines one by one:</li>
+</ol>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">mkdir</span><span style="color:#9ECBFF"> qa-team</span></span>
+<span class="line"><span style="color:#79B8FF">cd</span><span style="color:#9ECBFF"> qa-team</span></span>
+<span class="line"><span style="color:#B392F0">claude</span><span style="color:#79B8FF"> -n</span><span style="color:#9ECBFF"> writer</span></span></code></pre>
+<ol start="2">
+<li>Open a second window and type:</li>
+</ol>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#79B8FF">cd</span><span style="color:#9ECBFF"> qa-team</span></span>
+<span class="line"><span style="color:#B392F0">claude</span><span style="color:#79B8FF"> -n</span><span style="color:#9ECBFF"> reviewer</span></span></code></pre>
+<p>If Claude asks whether you trust this folder, choose <strong>Yes</strong>. It is the empty folder you just made.</p>
+<p><a href="/blog/qa-team/1-names.png"><img src="/blog/qa-team/1-names.png" alt="Two Claude Code windows, with the names writer and reviewer outlined in red"></a></p>
+<p>The name is on the right, so you always know which window is which.</p>
+<h3 id="step-2-ask-the-writer-to-write">Step 2. Ask the writer to write</h3>
+<ol>
+<li>Paste this into the <strong>writer</strong> window and press Enter:</li>
+</ol>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>You are the writer. Write test cases</span></span>
+<span class="line"><span>for the feature below in test-cases.md.</span></span>
+<span class="line"><span>At most 8 cases, one line each:</span></span>
+<span class="line"><span>what to do, what should happen.</span></span>
+<span class="line"><span>If something is unclear, list it as</span></span>
+<span class="line"><span>a question at the end. Do not guess.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Feature: a sign-up form with</span></span>
+<span class="line"><span>an email box and a password box.</span></span>
+<span class="line"><span>The password needs at least 8 characters.</span></span>
+<span class="line"><span>An email already in use shows an error.</span></span></code></pre>
+<ol start="2">
+<li>Claude asks to create the file. Read it, then choose <strong>Yes</strong>.</li>
+</ol>
+<p><a href="/blog/qa-team/2-allow.png"><img src="/blog/qa-team/2-allow.png" alt="Claude asks to create test-cases.md, with the Yes line outlined in red"></a></p>
+<h3 id="step-3-ask-the-reviewer-to-check">Step 3. Ask the reviewer to check</h3>
+<p>Paste this into the <strong>reviewer</strong> window:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>You are the reviewer. Check test-cases.md</span></span>
+<span class="line"><span>against the feature below.</span></span>
+<span class="line"><span>Point out what is missing, repeated</span></span>
+<span class="line"><span>or unclear. At most 5 points,</span></span>
+<span class="line"><span>one line each. Do not edit the file.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Feature: a sign-up form with</span></span>
+<span class="line"><span>an email box and a password box.</span></span>
+<span class="line"><span>The password needs at least 8 characters.</span></span>
+<span class="line"><span>An email already in use shows an error.</span></span></code></pre>
+<p>This is the answer from a real run:</p>
+<p><a href="/blog/qa-team/3-review.png"><img src="/blog/qa-team/3-review.png" alt="Five notes from the reviewer, with note 2 outlined in red"></a></p>
+<p>Look at note 2. The writer only said “rejected”. If the form stays silent and shows nothing, the test still passes. The reviewer saw that.</p>
+<h3 id="step-4-you-decide">Step 4. You decide</h3>
+<p>You do not have to follow every note. Note 4, for example, needs an answer first: are <code>A@x.com</code> and <code>a@x.com</code> the same email? That is a question for your team, not for AI.</p>
+<p>Pick the notes you agree with and tell the <strong>writer</strong>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Update test-cases.md with these notes: ...</span></span></code></pre>
+<h3 id="step-5-add-more-people">Step 5. Add more people</h3>
+<p>Once the two sessions work well, open a third. Do the same thing: give it a name, say what it does, and say what it must not do. For example:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>You are the tester. Run each case in</span></span>
+<span class="line"><span>test-cases.md like a real user.</span></span>
+<span class="line"><span>Write Pass or Fail in results.md.</span></span>
+<span class="line"><span>If something looks odd, write "suspected".</span></span>
+<span class="line"><span>Do not edit test-cases.md.</span></span></code></pre>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody><tr><td>The <code>claude</code> command is not found</td><td>The terminal version is not installed. Use the install link under Build your own team.</td></tr><tr><td>The reviewer cannot find the file</td><td>The two windows are in different folders. Redo step 1.</td></tr><tr><td>You forgot to set a name</td><td>Type <code>/rename writer</code> in that session.</td></tr><tr><td>The reviewer wants to edit the file</td><td>Choose <strong>No</strong> and repeat “do not edit the file”.</td></tr></tbody></table>
+<h2 id="two-things-to-remember">Two things to remember</h2>
+<ol>
+<li>The whole team is still one AI and can be wrong in the same way. The last check is yours.</li>
+<li>Do not paste internal information unless your company allows it.</li>
+</ol>
+<p>Screenshots were taken with Claude Code 2.1.355, December 2026. Your answers will look a little different, because AI writes something new each time.</p> </div>  <p class="back"><a href="/blog/">← All posts</a></p> </article>  </main> </div> <footer class="relative bg-gray-50 border-t border-gray-200"> <div class="mx-auto max-w-6xl px-6 py-12 lg:px-8"> <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8"> <div class="flex flex-col gap-4"> <h3 class="text-2xl font-bold text-gray-800"> Duy Cao </h3> <p class="text-base text-gray-600"> QA / Automation Engineer </p> <div class="flex gap-x-6">    <a href="https://github.com/CTTDuy" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-gray-600 transition-colors duration-300 hover:text-[var(--accent-color)]" style="--accent-color: #0f6b4f"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"></path></svg> </a> </div> </div> <div class="hidden md:block flex flex-col md:items-end gap-4"> <nav class="flex gap-x-8"> <a href="/#about" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">About</a> <a href="/#projects" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Projects
+</a> <a href="/#experience" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Experience
+</a> <a href="/#education" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Education
+</a> <a href="/blog/" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Blog
+</a> </nav> <p class="text-sm text-gray-500">
+© 2026 Duy Cao. All rights reserved.
+</p> </div> </div> </div> <!-- Decorative pattern --> <div class="absolute inset-0 -z-10 overflow-hidden"> <svg aria-hidden="true" class="absolute bottom-0 left-0 w-full h-24 text-gray-100"> <pattern id="footer-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"> <path d="M0 50 Q 25 40, 50 50 T 100 50" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.4"></path> </pattern> <rect width="100%" height="100%" fill="url(#footer-pattern)"></rect> </svg> </div> </footer>  </body></html>

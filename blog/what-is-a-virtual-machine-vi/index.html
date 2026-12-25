@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="vi"> <head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="sitemap" href="/sitemap-index.xml"><meta name="viewport" content="width=device-width"><meta name="generator" content="Astro v5.12.3"><meta name="description" content="Một cái máy tính làm bằng phần mềm, nằm trong một máy tính thật. Nó là gì, và người làm test kiểm tra gì."><link rel="canonical" href="https://cttduy.github.io/blog/what-is-a-virtual-machine-vi/"><link rel="alternate" hreflang="vi" href="https://cttduy.github.io/blog/what-is-a-virtual-machine-vi/"><link rel="alternate" hreflang="en" href="https://cttduy.github.io/blog/what-is-a-virtual-machine/"><link rel="alternate" hreflang="x-default" href="https://cttduy.github.io/blog/what-is-a-virtual-machine/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><title>Máy ảo (VM) - Duy Cao</title><link rel="stylesheet" href="/_astro/index.1D9yloj8.css"></head> <body>  <div class="blog" style="--accent: #0f6b4f"> <nav class="blog-nav"> <a href="/" class="blog-home">Duy Cao</a> <span> <a href="/blog/vi/">Blog</a> <a href="/#projects">Dự án</a> <a href="https://github.com/CTTDuy">GitHub</a> </span> </nav> <nav class="lang-switch" aria-label="Ngôn ngữ"> <span aria-current="true">Tiếng Việt</span> <a href="/blog/what-is-a-virtual-machine/" hreflang="en" lang="en"> English </a> </nav> <main>  <article> <p class="meta"> <time datetime="2026-12-23"> 23/12/2026 </time>   </p> <h1>Máy ảo (VM)</h1> <p class="lede">Một cái máy tính làm bằng phần mềm, nằm trong một máy tính thật. Nó là gì, và người làm test kiểm tra gì.</p> <div class="prose"> <p><em>Một bài trong loạt ngắn: các từ về hạ tầng, giải thích cho người làm test.</em></p>
+<h2 id="nó-là-gì">Nó là gì</h2>
+<p>Máy ảo là một cái máy tính làm bằng phần mềm. Nó nằm bên trong một máy tính thật.</p>
+<p>Nó có phần CPU riêng, bộ nhớ riêng, ổ đĩa riêng và hệ điều hành riêng. Nhìn từ bên trong, nó giống hệt một máy tính bình thường.</p>
+<p>Hãy nghĩ tới một toà chung cư. Toà nhà là máy chủ thật. Mỗi căn hộ là một VM, có cửa riêng và bếp riêng.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>+------- máy chủ thật ------+</span></span>
+<span class="line"><span>|  VM 1     VM 2     VM 3   |</span></span>
+<span class="line"><span>| [app]    [app]    [app]   |</span></span>
+<span class="line"><span>| [OS ]    [OS ]    [OS ]   |</span></span>
+<span class="line"><span>|------- hypervisor --------|</span></span>
+<span class="line"><span>|       phần cứng thật      |</span></span>
+<span class="line"><span>+---------------------------+</span></span></code></pre>
+<p><strong>Hypervisor</strong> là chương trình chia máy thật ra thành các căn hộ.</p>
+<h2 id="vì-sao-người-ta-dùng">Vì sao người ta dùng</h2>
+<ul>
+<li>Một máy chủ lớn làm được việc của nhiều máy nhỏ.</li>
+<li>Tạo một VM chỉ mất vài phút, dùng xong thì xoá.</li>
+<li>Trên cloud, cả hai việc đó làm bằng một nút bấm hoặc một lệnh gọi API.</li>
+</ul>
+<h2 id="người-làm-test-kiểm-tra-gì">Người làm test kiểm tra gì</h2>
+<ol>
+<li><strong>Vòng đời.</strong> Tạo, bật, tắt, khởi động lại, đổi cấu hình, xoá. Sau mỗi việc, VM có thật sự ở đúng trạng thái màn hình đang ghi không?</li>
+<li><strong>Thứ còn lại sau khi xoá.</strong> Ổ đĩa đã mất chưa? Địa chỉ IP? Hoá đơn?</li>
+<li><strong>Giới hạn.</strong> Xin nhiều CPU hơn mức được phép. Thông báo lỗi có rõ không?</li>
+<li><strong>Các bước chậm.</strong> Tạo VM mất vài phút. Bài test phải chờ tới trạng thái “running”, không được chờ một khoảng thời gian cố định.</li>
+</ol>
+<h2 id="nhớ-một-câu">Nhớ một câu</h2>
+<p>VM là cả một cái máy tính mà bạn tạo và xoá được bằng một lệnh.</p> </div> <p class="next">Bài tiếp theo trong loạt: <a href="/blog/what-is-docker-vi/">Docker</a></p> <p class="back"><a href="/blog/vi/">← Tất cả bài viết</a></p> </article>  </main> </div> <footer class="relative bg-gray-50 border-t border-gray-200"> <div class="mx-auto max-w-6xl px-6 py-12 lg:px-8"> <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8"> <div class="flex flex-col gap-4"> <h3 class="text-2xl font-bold text-gray-800"> Duy Cao </h3> <p class="text-base text-gray-600"> QA / Automation Engineer </p> <div class="flex gap-x-6">    <a href="https://github.com/CTTDuy" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-gray-600 transition-colors duration-300 hover:text-[var(--accent-color)]" style="--accent-color: #0f6b4f"> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"></path></svg> </a> </div> </div> <div class="hidden md:block flex flex-col md:items-end gap-4"> <nav class="flex gap-x-8"> <a href="/#about" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">About</a> <a href="/#projects" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Projects
+</a> <a href="/#experience" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Experience
+</a> <a href="/#education" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Education
+</a> <a href="/blog/" class="text-sm text-gray-600 hover:text-gray-800 transition-colors">
+Blog
+</a> </nav> <p class="text-sm text-gray-500">
+© 2026 Duy Cao. All rights reserved.
+</p> </div> </div> </div> <!-- Decorative pattern --> <div class="absolute inset-0 -z-10 overflow-hidden"> <svg aria-hidden="true" class="absolute bottom-0 left-0 w-full h-24 text-gray-100"> <pattern id="footer-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"> <path d="M0 50 Q 25 40, 50 50 T 100 50" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.4"></path> </pattern> <rect width="100%" height="100%" fill="url(#footer-pattern)"></rect> </svg> </div> </footer>  </body></html>
